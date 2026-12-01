@@ -1,0 +1,368 @@
+{
+  "posts": [
+    {
+      "id": "weekly-nov-16",
+      "entry": 30,
+      "date": "2026-11-16",
+      "title": "Weekly Update · 十一月第三周",
+      "excerpt": "🎧 把播客当成背景音的一周，顺便修好了拖了很久的小 bug。",
+      "tags": [
+        "更新",
+        "随笔"
+      ],
+      "readTime": "4 分钟",
+      "sections": [
+        {
+          "kind": "note",
+          "text": "这一周的主旋律是「慢下来」。把几个一直想做但没动手的小东西逐个拾起来，反而比赶进度更踏实。",
+          "tape": "mint",
+          "tilt": -0.8
+        },
+        {
+          "kind": "note",
+          "text": "技术方面，给时间序列项目补了一份完整的基准脚本。参数校验、错误处理、清晰输出、可重复可追溯——这四件事看起来朴素，真正写起来才知道能省多少后续的沟通成本。",
+          "tape": "lilac",
+          "tilt": 0.6
+        },
+        {
+          "kind": "note",
+          "text": "生活方面，开始习惯在傍晚爬山。风吹过山脊的时候，脑子里那些缠了一整天的问题常常会自己松开。",
+          "tape": "apricot",
+          "tilt": -0.4
+        },
+        {
+          "kind": "note",
+          "text": "下周计划：把博客的 AI 应用专区再整理一遍，让每个小工具都有自己像样的门牌。",
+          "tape": "sky",
+          "tilt": 0.9
+        }
+      ]
+    },
+    {
+      "id": "weekly-nov-09",
+      "entry": 29,
+      "date": "2026-11-09",
+      "title": "Weekly Update · 十一月第二周",
+      "excerpt": "📣 有些想法不说出来，就永远只是想法。",
+      "tags": [
+        "更新",
+        "技术"
+      ],
+      "readTime": "5 分钟",
+      "sections": [
+        {
+          "kind": "note",
+          "text": "这周做了一次小小的「公开实验」：把一个内部工具的核心思路写成文章发出去。反馈比我预想的多，也让我发现原来很多人卡在同一个地方。",
+          "tape": "mint",
+          "tilt": -0.8
+        },
+        {
+          "kind": "note",
+          "text": "写出来的过程本身就是一次梳理。你会发现那些自以为想清楚了的部分，一旦要讲给别人听，中间全是断层。",
+          "tape": "lilac",
+          "tilt": 0.6
+        },
+        {
+          "kind": "note",
+          "text": "另外把开发环境的内存占用盯了一阵子。训练任务和桌面应用同时开的时候，8GB 内存确实捉襟见肘，最后靠分批加载勉强稳住。",
+          "tape": "apricot",
+          "tilt": -0.4
+        },
+        {
+          "kind": "note",
+          "text": "结论：分享不是消耗，是一种更高质量的整理。",
+          "tape": "sky",
+          "tilt": 0.9
+        }
+      ]
+    },
+    {
+      "id": "weekly-nov-02",
+      "entry": 28,
+      "date": "2026-11-02",
+      "title": "Weekly Update · 十一月第一周",
+      "excerpt": "💥 十一月，从一次彻底的重构开始。",
+      "tags": [
+        "更新",
+        "技术"
+      ],
+      "readTime": "6 分钟",
+      "sections": [
+        {
+          "kind": "note",
+          "text": "把某个老项目的目录结构重新梳理了一遍。四十多个 Python 文件，模块之间的调用关系像一团毛线——这次终于把它拆成了几块相对独立的区域。",
+          "tape": "mint",
+          "tilt": -0.8
+        },
+        {
+          "kind": "note",
+          "text": "重构的原则只有一条：每次改动都能单独验证。宁可多提交几次，也不要一次性改到无法回滚。",
+          "tape": "lilac",
+          "tilt": 0.6
+        },
+        {
+          "kind": "note",
+          "text": "顺手补了几个单元测试，覆盖率不算高，但关键路径总算有了安全网。",
+          "tape": "apricot",
+          "tilt": -0.4
+        },
+        {
+          "kind": "note",
+          "text": "十一月的第一周，算是把地基夯实了。",
+          "tape": "sky",
+          "tilt": 0.9
+        }
+      ]
+    },
+    {
+      "id": "weekly-oct-26",
+      "entry": 27,
+      "date": "2026-10-26",
+      "title": "Weekly Update · 十月第四周",
+      "excerpt": "👀 盯着屏幕看一整天，不如抬头看一次天空。",
+      "tags": [
+        "更新",
+        "随笔"
+      ],
+      "readTime": "3 分钟",
+      "sections": [
+        {
+          "kind": "note",
+          "text": "这周大部分时间花在调参上。学习率从 1e-7 一路试到 1，最后停在了一个很朴素的数值上——2e-4。",
+          "tape": "mint",
+          "tilt": -0.8
+        },
+        {
+          "kind": "note",
+          "text": "有意思的是，真正决定结果的往往不是那些花哨的技巧，而是数据窗口选得对不对。窗口从 24 改到 48 之后，指标一下子好看很多。",
+          "tape": "lilac",
+          "tilt": 0.6
+        },
+        {
+          "kind": "note",
+          "text": "周末去海边走了走，回来发现思路清爽了不少。",
+          "tape": "apricot",
+          "tilt": -0.4
+        }
+      ]
+    },
+    {
+      "id": "weekly-oct-19",
+      "entry": 26,
+      "date": "2026-10-19",
+      "title": "Weekly Update · 十月第三周",
+      "excerpt": "🚗 一次很长的自驾，和一段很短的代码。",
+      "tags": [
+        "更新",
+        "随笔"
+      ],
+      "readTime": "4 分钟",
+      "sections": [
+        {
+          "kind": "note",
+          "text": "开车去了趟很远的地方。路上的风景比目的地更让人印象深刻。",
+          "tape": "mint",
+          "tilt": -0.8
+        },
+        {
+          "kind": "note",
+          "text": "回来后写了一个很短的小函数，却花了很久思考它的边界条件。短代码不代表简单思考。",
+          "tape": "lilac",
+          "tilt": 0.6
+        },
+        {
+          "kind": "note",
+          "text": "这周的一句话总结：慢即是快。",
+          "tape": "apricot",
+          "tilt": -0.4
+        }
+      ]
+    },
+    {
+      "id": "weekly-oct-12",
+      "entry": 25,
+      "date": "2026-10-12",
+      "title": "Weekly Update · 十月第二周",
+      "excerpt": "🌲 关于「把事情做完」这件事。",
+      "tags": [
+        "更新",
+        "随笔"
+      ],
+      "readTime": "3 分钟",
+      "sections": [
+        {
+          "kind": "note",
+          "text": "整理了待办清单，划掉了三项拖了一个月的事。划掉的那一刻比完成本身还爽。",
+          "tape": "mint",
+          "tilt": -0.8
+        },
+        {
+          "kind": "note",
+          "text": "把之前做的小工具重新部署了一次，顺手修了几个只会在移动端出现的小问题。",
+          "tape": "lilac",
+          "tilt": 0.6
+        },
+        {
+          "kind": "note",
+          "text": "发现一个道理：很多事不是难，是一直没开始。",
+          "tape": "apricot",
+          "tilt": -0.4
+        }
+      ]
+    },
+    {
+      "id": "weekly-oct-05",
+      "entry": 24,
+      "date": "2026-10-05",
+      "title": "Weekly Update · 十月第一周",
+      "excerpt": "🔑 解锁季：给工具加上登录之后。",
+      "tags": [
+        "更新",
+        "技术"
+      ],
+      "readTime": "5 分钟",
+      "sections": [
+        {
+          "kind": "note",
+          "text": "给一个网页应用补上了用户认证。看起来只是多一个登录框，实际上牵出一整套数据隔离的问题。",
+          "tape": "mint",
+          "tilt": -0.8
+        },
+        {
+          "kind": "note",
+          "text": "最后采用了一套现成的云服务方案，省掉了自己维护会话和权限的麻烦。",
+          "tape": "lilac",
+          "tilt": 0.6
+        },
+        {
+          "kind": "note",
+          "text": "技术选型的本质，是决定哪些麻烦值得自己扛。",
+          "tape": "apricot",
+          "tilt": -0.4
+        }
+      ]
+    },
+    {
+      "id": "weekly-sep-28",
+      "entry": 23,
+      "date": "2026-09-28",
+      "title": "Weekly Update · 九月第四周",
+      "excerpt": "🏹 bounty hunter：把散落的东西收回来。",
+      "tags": [
+        "更新",
+        "随笔"
+      ],
+      "readTime": "4 分钟",
+      "sections": [
+        {
+          "kind": "note",
+          "text": "花了一整天整理散落在各处的文件和笔记。整理的过程像在跟过去的自己对话。",
+          "tape": "mint",
+          "tilt": -0.8
+        },
+        {
+          "kind": "note",
+          "text": "发现不少当时觉得重要的东西，现在看已经完全没用了；也发现一些随手记下的句子，反而很有意思。",
+          "tape": "lilac",
+          "tilt": 0.6
+        },
+        {
+          "kind": "note",
+          "text": "给博客准备了很久的素材，这周终于定下来了。",
+          "tape": "apricot",
+          "tilt": -0.4
+        }
+      ]
+    },
+    {
+      "id": "weekly-sep-21",
+      "entry": 22,
+      "date": "2026-09-21",
+      "title": "Weekly Update · 九月第三周",
+      "excerpt": "🌻 Called It \"Triggered The Mower\"",
+      "tags": [
+        "更新",
+        "随笔"
+      ],
+      "readTime": "3 分钟",
+      "sections": [
+        {
+          "kind": "note",
+          "text": "这周起得比平时早，发现清晨的三个小时抵得上晚上五六个小时。",
+          "tape": "mint",
+          "tilt": -0.8
+        },
+        {
+          "kind": "note",
+          "text": "把一个搁置很久的网页剪辑工具重新捡起来，重写了交互层。",
+          "tape": "lilac",
+          "tilt": 0.6
+        },
+        {
+          "kind": "note",
+          "text": "有时候项目不需要推倒重来，只需要换一个时间段继续。",
+          "tape": "apricot",
+          "tilt": -0.4
+        }
+      ]
+    }
+  ],
+  "apps": [
+    {
+      "id": "mini-golf",
+      "name": "迷你高尔夫",
+      "tagline": "指尖上的一杆进洞",
+      "description": "闯关式弹球小游戏，可以通过拖动发射小球，小球碰到地图边缘会回弹，关卡中有数目、河流等阻碍和加速板等道具，请尽情让小球冲吧",
+      "tags": [
+        "网页游戏",
+        "物理引擎",
+        "Canvas"
+      ],
+      "url": "https://ficp.fun/s/uUehk8",
+      "icon": "gamepad",
+      "accent": "from-sky-200 via-cyan-100 to-blue-200",
+      "tape": "mint"
+    },
+    {
+      "id": "video-editor",
+      "name": "网页视频剪辑",
+      "tagline": "打开浏览器就能剪片子",
+      "description": "不需要安装客户端的在线剪辑工具：多轨时间线、片段裁剪、转场与字幕，导出后直接分享。把复杂的剪辑流程压缩到几个直观的拖拽动作里。",
+      "tags": [
+        "多轨剪辑",
+        "时间线",
+        "视频导出"
+      ],
+      "url": "https://pmek8e.kicp.fun/#/editor",
+      "icon": "clapperboard",
+      "accent": "from-amber-100 via-orange-100 to-rose-200",
+      "tape": "apricot"
+    },
+    {
+      "id": "app-1796090885125",
+      "name": "坦克大战",
+      "tagline": "经典游戏的微型demo",
+      "description": "经典坦克大战的demo，可以通过场地与敌人周旋，最终取得胜利吧",
+      "tags": [
+        "2.5维游戏",
+        "坦克大战",
+        "微型demo"
+      ],
+      "url": "https://ficp.fun/s/OAchkw/",
+      "icon": "gamepad",
+      "accent": "from-sky-200 via-cyan-100 to-blue-200",
+      "tape": "sky"
+    }
+  ],
+  "profile": {
+    "siteName": "星野手记",
+    "siteNameEn": "STARLIT NOTES",
+    "intro": "你好，我是乾坤。这里收藏我做的一些游戏和小工具。",
+    "status": "实现一些好玩的功能",
+    "about": [
+      "AI会发展成什么样呢"
+    ],
+    "email": "974074544@qq.com",
+    "github": "https://github.com/qiankunone"
+  }
+}

@@ -1,0 +1,352 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ============================================================
+   主题变量：默认星空夜，.dark 为夜间；:root 为清爽白昼
+   ============================================================ */
+:root {
+  --ink: #2b4e86;
+  --ink-strong: #1f3f70;
+  --ink-soft: #6d82a4;
+  --ink-muted: #8a9bb5;
+  --card-bg: rgba(255, 255, 255, 0.74);
+  --card-border: rgba(255, 255, 255, 0.72);
+  --glass-bg: rgba(255, 255, 255, 0.52);
+  --glass-border: rgba(255, 255, 255, 0.6);
+  --glass-shadow: 0 8px 32px rgba(38, 71, 122, 0.14);
+  --hole-bg: rgba(122, 148, 180, 0.18);
+  --pill-bg: rgba(255, 255, 255, 0.76);
+  --pill-border: rgba(139, 166, 201, 0.35);
+  --divider: rgba(111, 145, 186, 0.24);
+  --sky-filter: brightness(1.06) saturate(0.96);
+  --sky-wash: rgba(255, 255, 255, 0.34);
+  --bubble-opacity: 0.5;
+
+  /* 保留 shadcn 变量，避免既有组件样式报错 */
+  --background: 0 0% 100%;
+  --foreground: 222 44% 22%;
+  --card: 0 0% 100%;
+  --card-foreground: 222 44% 22%;
+  --popover: 0 0% 100%;
+  --popover-foreground: 222 44% 22%;
+  --primary: 216 51% 35%;
+  --primary-foreground: 0 0% 100%;
+  --secondary: 210 40% 96%;
+  --secondary-foreground: 216 51% 35%;
+  --muted: 210 40% 96%;
+  --muted-foreground: 215 20% 55%;
+  --accent: 187 42% 90%;
+  --accent-foreground: 216 51% 35%;
+  --destructive: 0 72% 55%;
+  --border: 214 32% 91%;
+  --input: 214 32% 91%;
+  --ring: 216 51% 35%;
+  --radius: 0.75rem;
+}
+
+.dark {
+  --ink: #dce9f8;
+  --ink-strong: #f2f7fd;
+  --ink-soft: #b3c6de;
+  --ink-muted: #93a9c4;
+  --card-bg: rgba(17, 34, 62, 0.68);
+  --card-border: rgba(176, 205, 240, 0.18);
+  --glass-bg: rgba(14, 30, 58, 0.58);
+  --glass-border: rgba(180, 210, 245, 0.2);
+  --glass-shadow: 0 10px 36px rgba(3, 12, 30, 0.34);
+  --hole-bg: rgba(8, 20, 42, 0.5);
+  --pill-bg: rgba(28, 51, 85, 0.72);
+  --pill-border: rgba(170, 200, 238, 0.24);
+  --divider: rgba(180, 210, 245, 0.16);
+  --sky-filter: brightness(0.82) saturate(1.12);
+  --sky-wash: rgba(9, 24, 52, 0.14);
+  --bubble-opacity: 0.42;
+
+  --background: 222 47% 11%;
+  --foreground: 210 40% 96%;
+  --card: 222 40% 16%;
+  --card-foreground: 210 40% 96%;
+  --popover: 222 40% 16%;
+  --popover-foreground: 210 40% 96%;
+  --primary: 210 90% 72%;
+  --primary-foreground: 222 47% 11%;
+  --secondary: 217 33% 22%;
+  --secondary-foreground: 210 40% 96%;
+  --muted: 217 33% 22%;
+  --muted-foreground: 215 20% 70%;
+  --accent: 217 33% 26%;
+  --accent-foreground: 210 40% 96%;
+  --border: 217 33% 24%;
+  --input: 217 33% 24%;
+  --ring: 210 90% 72%;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  min-height: 100vh;
+  margin: 0;
+  color: var(--ink);
+  background: transparent;
+  font-family: 'Nunito', 'PingFang SC', 'Microsoft YaHei', system-ui, -apple-system, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: rgba(169, 211, 216, 0.55);
+  color: var(--ink-strong);
+}
+
+/* ============================================================
+   验收项 1：全屏固定星空渐变背景（直接使用附件一素材图）
+   ============================================================ */
+.sky-layer {
+  position: fixed;
+  inset: 0;
+  z-index: -3;
+  background-image: url('/assets/starry-sky.jpg');
+  background-size: cover;
+  background-position: center 42%;
+  background-repeat: no-repeat;
+  filter: var(--sky-filter);
+  transform: scale(1.02);
+}
+
+.sky-wash {
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  background: var(--sky-wash);
+  pointer-events: none;
+}
+
+/* CSS 星点层：轻量伪元素式闪烁，不加载大图 */
+.star {
+  position: absolute;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 0 6px 1px rgba(255, 255, 255, 0.55);
+  animation: twinkle var(--dur, 4s) ease-in-out var(--delay, 0s) infinite alternate;
+  pointer-events: none;
+}
+
+@keyframes twinkle {
+  0% { opacity: 0.2; transform: scale(0.7); }
+  100% { opacity: 0.95; transform: scale(1.15); }
+}
+
+/* ============================================================
+   验收项 3：正文底层缓缓上浮的半透明圆形光斑
+   ============================================================ */
+.bubble {
+  position: absolute;
+  bottom: -120px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, rgba(255, 255, 255, 0.9), var(--bubble-color, rgba(169, 211, 216, 0.5)));
+  opacity: 0;
+  animation: float-up var(--dur, 22s) linear var(--delay, 0s) infinite;
+  pointer-events: none;
+  will-change: transform, opacity;
+}
+
+@keyframes float-up {
+  0% { transform: translate3d(0, 0, 0) scale(0.75); opacity: 0; }
+  12% { opacity: var(--bubble-opacity); }
+  70% { opacity: calc(var(--bubble-opacity) * 0.7); }
+  100% { transform: translate3d(var(--drift, 40px), -115vh, 0) scale(1.5); opacity: 0; }
+}
+
+/* ============================================================
+   验收项 2：玻璃拟态标题栏 + 探出立绘
+   ============================================================ */
+.glass-bar {
+  background: var(--glass-bg);
+  backdrop-filter: blur(18px) saturate(1.3);
+  -webkit-backdrop-filter: blur(18px) saturate(1.3);
+  border-bottom: 1px solid var(--glass-border);
+  box-shadow: var(--glass-shadow);
+  /* 降级浏览器：backdrop-filter 不支持时退回半透明纯色底 */
+  @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+    background: rgba(255, 255, 255, 0.88);
+  }
+}
+
+.hero-character {
+  /* 白底 JPG 直接用 CSS 蒙版羽化边缘，让素材自然融入标题栏，不修改图片本身 */
+  -webkit-mask-image: radial-gradient(ellipse 58% 66% at 54% 52%, #000 32%, rgba(0, 0, 0, 0.55) 52%, transparent 76%);
+  mask-image: radial-gradient(ellipse 58% 66% at 54% 52%, #000 32%, rgba(0, 0, 0, 0.55) 52%, transparent 76%);
+  filter: drop-shadow(0 10px 16px rgba(18, 42, 80, 0.28));
+  animation: char-breathe 6s ease-in-out infinite;
+}
+
+@keyframes char-breathe {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+
+/* ============================================================
+   验收项 4：打孔 + 胶带便签卡片（清爽低饱和）
+   ============================================================ */
+.punch-card {
+  position: relative;
+  background: var(--card-bg);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid var(--card-border);
+  border-radius: 22px;
+  box-shadow: 0 10px 30px rgba(38, 71, 122, 0.1);
+  transform: rotate(var(--tilt, 0deg));
+  transition: transform 0.35s ease, box-shadow 0.35s ease;
+}
+
+.punch-card:hover {
+  transform: rotate(var(--tilt, 0deg)) translateY(-5px);
+  box-shadow: 0 18px 40px rgba(38, 71, 122, 0.17);
+}
+
+.punch-hole {
+  position: absolute;
+  left: 11px;
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;
+  background: var(--hole-bg);
+  box-shadow: inset 0 1px 3px rgba(8, 24, 50, 0.25), 0 1px 0 rgba(255, 255, 255, 0.55);
+}
+
+.tape {
+  position: absolute;
+  top: -10px;
+  left: 34%;
+  width: 70px;
+  height: 23px;
+  border-radius: 2px;
+  opacity: 0.88;
+  box-shadow: 0 2px 5px rgba(40, 60, 90, 0.13);
+  z-index: 2;
+}
+
+.tape-mint { background: #a9d3d8; }
+.tape-lilac { background: #cfc3e6; }
+.tape-apricot { background: #eed9b0; }
+.tape-slate { background: #c6d6e8; }
+.tape-sky { background: #bfe3d2; }
+
+/* 颜色在夜间略微压暗，保持清爽不刺眼 */
+.dark .tape { opacity: 0.72; }
+
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.42rem 1.05rem;
+  border-radius: 9999px;
+  background: var(--pill-bg);
+  border: 1px solid var(--pill-border);
+  color: var(--ink);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  box-shadow: 0 3px 10px rgba(38, 71, 122, 0.08);
+  transition: transform 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
+}
+
+.pill:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 7px 16px rgba(38, 71, 122, 0.16);
+  background: rgba(255, 255, 255, 0.92);
+}
+
+.dark .pill:hover { background: rgba(38, 66, 108, 0.85); }
+
+.art-title {
+  color: var(--ink);
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-shadow: 0 2px 12px rgba(255, 255, 255, 0.35);
+}
+
+.dark .art-title { text-shadow: 0 2px 14px rgba(10, 25, 50, 0.5); }
+
+.gold { color: #e8a95c; }
+
+.section-rule {
+  height: 1px;
+  background: linear-gradient(to right, var(--divider), transparent);
+}
+
+/* ============================================================
+   验收项 4：滚动渐入，动效克制
+   ============================================================ */
+.fade-up {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+  transition-delay: var(--fade-delay, 0ms);
+}
+
+.fade-up.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* 文章正文纸片 */
+.note-sheet {
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+  border-radius: 18px;
+  box-shadow: 0 8px 24px rgba(38, 71, 122, 0.09);
+  line-height: 2;
+  font-size: 1.02rem;
+}
+
+/* 应用缩略图 */
+.app-thumb {
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.4s ease;
+}
+
+.app-thumb img, .app-thumb .thumb-inner {
+  transition: transform 0.5s ease;
+}
+
+.app-thumb:hover .thumb-inner {
+  transform: scale(1.06);
+}
+
+.app-open-badge {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  opacity: 0;
+  transform: translateY(-6px);
+  transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+.app-thumb:hover .app-open-badge {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* 减弱 / 关闭动效（验收项 3、4） */
+.motion-off *,
+.motion-off *::before,
+.motion-off *::after {
+  animation-duration: 0.001ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.001ms !important;
+}
+
+.motion-off .fade-up { opacity: 1; transform: none; }
+.motion-off .star { opacity: 0.7; }
+.motion-off .bubble { display: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .star, .bubble, .hero-character { animation: none; }
+  .fade-up, .fade-up.is-visible { opacity: 1; transform: none; }
+}

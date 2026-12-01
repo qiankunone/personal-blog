@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>星野手记 · 本地内容管理</title>
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-mark">✦</div>
+      <div>
+        <div class="brand-title" id="site-name">星野手记</div>
+        <div class="brand-sub">本地内容管理后台 · 仅本机可访问</div>
+      </div>
+    </div>
+    <div class="topbar-actions">
+      <a id="public-link" class="btn ghost" href="https://zqg6bg.kicp.fun" target="_blank" rel="noopener noreferrer">查看线上博客 ↗</a>
+      <button id="publish-btn" class="btn primary">发布到公网</button>
+    </div>
+  </header>
+
+  <div class="layout">
+    <nav class="sidebar" aria-label="后台导航">
+      <button class="nav-item active" data-tab="posts"><span>📝</span> 文章管理</button>
+      <button class="nav-item" data-tab="apps"><span>🧩</span> AI 应用</button>
+      <button class="nav-item" data-tab="profile"><span>⚙️</span> 站点信息</button>
+      <button class="nav-item" data-tab="ops"><span>🚀</span> 发布与备份</button>
+      <div class="sidebar-foot">
+        <div class="tip-title">小提示</div>
+        <p>保存后立即生效，本地博客会自动刷新。公网版本需要点「发布到公网」。</p>
+      </div>
+    </nav>
+
+    <main class="main">
+      <!-- 文章管理 -->
+      <section class="panel active" id="panel-posts">
+        <div class="panel-head">
+          <div>
+            <h1>文章管理</h1>
+            <p class="panel-desc">按关键字或时间快速定位文章，支持新增、编辑与删除。</p>
+          </div>
+          <button class="btn primary" id="add-post-btn">＋ 新增文章</button>
+        </div>
+
+        <div class="filter-bar">
+          <label class="field search-field">
+            <span>关键字</span>
+            <input type="search" id="post-query" placeholder="标题 / 摘要 / 正文 / 标签…" />
+          </label>
+          <label class="field">
+            <span>年份</span>
+            <select id="post-year"><option value="all">全部年份</option></select>
+          </label>
+          <label class="field">
+            <span>月份</span>
+            <select id="post-month"><option value="all">全部月份</option></select>
+          </label>
+          <label class="field">
+            <span>标签</span>
+            <select id="post-tag"><option value="all">全部标签</option></select>
+          </label>
+          <button class="btn ghost" id="clear-filters">清除筛选</button>
+        </div>
+
+        <div class="list-meta"><span id="post-count">—</span></div>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr><th>日期</th><th>标题</th><th>标签</th><th>段落</th><th>阅读</th><th>操作</th></tr>
+            </thead>
+            <tbody id="post-list"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- AI 应用 -->
+      <section class="panel" id="panel-apps">
+        <div class="panel-head">
+          <div>
+            <h1>AI 应用管理</h1>
+            <p class="panel-desc">管理首页「我的 AI 应用」专区的卡片内容与跳转链接。</p>
+          </div>
+          <button class="btn primary" id="add-app-btn">＋ 新增应用</button>
+        </div>
+        <div class="card-grid" id="app-list"></div>
+      </section>
+
+      <!-- 站点信息 -->
+      <section class="panel" id="panel-profile">
+        <div class="panel-head">
+          <div>
+            <h1>站点信息</h1>
+            <p class="panel-desc">这里的内容会出现在标题栏、Hero 卡和 About 页。</p>
+          </div>
+          <button class="btn primary" id="save-profile-btn">保存站点信息</button>
+        </div>
+        <form id="profile-form" class="form-card"></form>
+      </section>
+
+      <!-- 发布与备份 -->
+      <section class="panel" id="panel-ops">
+        <div class="panel-head">
+          <div>
+            <h1>发布与备份</h1>
+            <p class="panel-desc">一键重新构建并更新线上博客；每次保存都会自动留一份备份。</p>
+          </div>
+          <button class="btn primary" id="publish-btn-2">发布到公网</button>
+        </div>
+
+        <div class="info-grid">
+          <div class="info-card">
+            <div class="info-label">线上地址</div>
+            <a id="ops-url" class="info-value link" target="_blank" rel="noopener noreferrer">—</a>
+          </div>
+          <div class="info-card">
+            <div class="info-label">资源 ID</div>
+            <div class="info-value" id="ops-resource">—</div>
+          </div>
+          <div class="info-card">
+            <div class="info-label">当前状态</div>
+            <div class="info-value" id="ops-status">就绪</div>
+          </div>
+        </div>
+
+        <div class="section-title">发布日志</div>
+        <pre class="log-box" id="publish-log">尚未发布。</pre>
+
+        <div class="section-title row">
+          <span>历史备份</span>
+          <button class="btn ghost small" id="backup-btn">立即备份</button>
+        </div>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead><tr><th>备份文件</th><th>时间</th><th>大小</th><th>操作</th></tr></thead>
+            <tbody id="backup-list"></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div id="modal-root"></div>
+  <div id="toast-root" aria-live="polite"></div>
+  <script src="/app.js"></script>
+</body>
+</html>

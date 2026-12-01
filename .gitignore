@@ -1,0 +1,16 @@
+node_modules
+dist
+dist-site
+.edge-tmp*
+.hsk
+*.log
+.DS_Store
+dist-site.zip
+admin/backups/
+
+#环境变量
+.env
+.env.loacal
+
+# 运行时内容数据（由admin后台写入）
+src/data/content.json
