@@ -4,8 +4,7 @@
 
 **内容更新已升级为本地可视化管理后台**，不用再手改代码。
 
-- 线上地址：https://zqg6bg.kicp.fun
-- 资源 ID：`1795350446696168677`
+- 线上地址：https://qiankunone.github.io/personal-blog
 
 ## 一、本地运行
 
